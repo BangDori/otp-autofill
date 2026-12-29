@@ -1,0 +1,9 @@
+{
+  "name": "otp-autofill",
+  "private": true,
+  "version": "0.1.0",
+  "description": "2FA 입력칸을 누르면 바로 아래에 OTP 코드를 띄워 주는 Chrome 확장 프로그램",
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'"
+  }
+}

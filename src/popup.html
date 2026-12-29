@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1><img src="../icons/icon-48.png" alt="" width="22" height="22" />OTP Autofill</h1>
+      <div class="header-actions">
+        <button type="button" id="scan-qr" class="ghost" title="현재 탭 화면에 보이는 QR 코드를 읽습니다">QR 스캔</button>
+        <button type="button" id="toggle-form" class="ghost">+ 추가</button>
+      </div>
+    </header>
+    <p id="scan-status" class="status" role="status"></p>
+
+    <form id="add-form" hidden>
+      <label>
+        <span>시크릿 키 또는 otpauth:// 주소</span>
+        <textarea name="secret" rows="2" required spellcheck="false" placeholder="JBSW Y3DP EHPK 3PXP"></textarea>
+      </label>
+      <label>
+        <span>이름</span>
+        <input name="label" required placeholder="GitHub" />
+      </label>
+      <label>
+        <span>도메인 (하위 도메인 포함)</span>
+        <input name="domain" required spellcheck="false" placeholder="github.com" />
+      </label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="cancel" class="ghost">취소</button>
+        <button type="submit">저장</button>
+      </div>
+    </form>
+
+    <ul id="accounts"></ul>
+    <p id="empty" class="empty" hidden>등록된 계정이 없습니다.<br />2FA 설정 화면의 설정 키를 추가해 주세요.</p>
+
+    <script src="../vendor/jsQR.js"></script>
+    <script src="totp.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
